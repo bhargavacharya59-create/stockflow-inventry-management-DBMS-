@@ -1,0 +1,435 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "StockFlow API Collection",
+  "dateExported": "2026-05-29T00:00:00.000Z",
+  "version": "1.1",
+  "folders": [
+    {
+      "_id": "f_auth",
+      "name": "1. Authentication",
+      "containerId": ""
+    },
+    {
+      "_id": "f_products",
+      "name": "2. Products",
+      "containerId": ""
+    },
+    {
+      "_id": "f_suppliers",
+      "name": "3. Suppliers",
+      "containerId": ""
+    },
+    {
+      "_id": "f_purchases",
+      "name": "4. Purchases",
+      "containerId": ""
+    },
+    {
+      "_id": "f_sales",
+      "name": "5. Sales",
+      "containerId": ""
+    },
+    {
+      "_id": "f_dashboard",
+      "name": "6. Dashboard",
+      "containerId": ""
+    }
+  ],
+  "requests": [
+    {
+      "_id": "r_register",
+      "colId": "col_stockflow",
+      "containerId": "f_auth",
+      "name": "Register User",
+      "url": "{{baseUrl}}/auth/register",
+      "method": "POST",
+      "sortNum": 10000,
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Jane Doe\",\n  \"email\": \"jane@example.com\",\n  \"password\": \"securepassword123\",\n  \"role\": \"admin\"\n}",
+        "form": []
+      },
+      "headers": []
+    },
+    {
+      "_id": "r_login",
+      "colId": "col_stockflow",
+      "containerId": "f_auth",
+      "name": "Login User",
+      "url": "{{baseUrl}}/auth/login",
+      "method": "POST",
+      "sortNum": 20000,
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"jane@example.com\",\n  \"password\": \"securepassword123\"\n}",
+        "form": []
+      },
+      "headers": [],
+      "tests": [
+        {
+          "type": "set-env-var",
+          "custom": "jwtToken",
+          "action": "set",
+          "value": "json.data.token"
+        }
+      ]
+    },
+    {
+      "_id": "r_profile",
+      "colId": "col_stockflow",
+      "containerId": "f_auth",
+      "name": "Get User Profile",
+      "url": "{{baseUrl}}/auth/profile",
+      "method": "GET",
+      "sortNum": 30000,
+      "params": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{jwtToken}}"
+        }
+      ]
+    },
+    {
+      "_id": "r_create_product",
+      "colId": "col_stockflow",
+      "containerId": "f_products",
+      "name": "Create Product",
+      "url": "{{baseUrl}}/products",
+      "method": "POST",
+      "sortNum": 40000,
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Wireless Mouse M185\",\n  \"category\": \"Electronics\",\n  \"price\": 14.99,\n  \"quantity\": 50,\n  \"supplier\": \"60d5ec4b1b8e8b2b9c7b902b\",\n  \"description\": \"A high-performance wireless optical mouse with long battery life.\"\n}",
+        "form": []
+      },
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{jwtToken}}"
+        }
+      ]
+    },
+    {
+      "_id": "r_get_products",
+      "colId": "col_stockflow",
+      "containerId": "f_products",
+      "name": "Get All Products",
+      "url": "{{baseUrl}}/products?search=",
+      "method": "GET",
+      "sortNum": 50000,
+      "params": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{jwtToken}}"
+        }
+      ]
+    },
+    {
+      "_id": "r_get_product_by_id",
+      "colId": "col_stockflow",
+      "containerId": "f_products",
+      "name": "Get Product By ID",
+      "url": "{{baseUrl}}/products/60d5ec4b1b8e8b2b9c7b903c",
+      "method": "GET",
+      "sortNum": 60000,
+      "params": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{jwtToken}}"
+        }
+      ]
+    },
+    {
+      "_id": "r_update_product",
+      "colId": "col_stockflow",
+      "containerId": "f_products",
+      "name": "Update Product",
+      "url": "{{baseUrl}}/products/60d5ec4b1b8e8b2b9c7b903c",
+      "method": "PUT",
+      "sortNum": 70000,
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Wireless Mouse M185 (Updated)\",\n  \"category\": \"Computer Accessories\",\n  \"price\": 16.50,\n  \"quantity\": 45\n}",
+        "form": []
+      },
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{jwtToken}}"
+        }
+      ]
+    },
+    {
+      "_id": "r_delete_product",
+      "colId": "col_stockflow",
+      "containerId": "f_products",
+      "name": "Delete Product",
+      "url": "{{baseUrl}}/products/60d5ec4b1b8e8b2b9c7b903c",
+      "method": "DELETE",
+      "sortNum": 80000,
+      "params": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{jwtToken}}"
+        }
+      ]
+    },
+    {
+      "_id": "r_create_supplier",
+      "colId": "col_stockflow",
+      "containerId": "f_suppliers",
+      "name": "Create Supplier",
+      "url": "{{baseUrl}}/suppliers",
+      "method": "POST",
+      "sortNum": 90000,
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Global Electronics Corp\",\n  \"contactPerson\": \"Robert Vance\",\n  \"email\": \"vance@globalelectronics.com\",\n  \"phone\": \"+1-555-0199\",\n  \"address\": \"100 Vance Refrigeration Way, Scranton, PA\"\n}",
+        "form": []
+      },
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{jwtToken}}"
+        }
+      ]
+    },
+    {
+      "_id": "r_get_suppliers",
+      "colId": "col_stockflow",
+      "containerId": "f_suppliers",
+      "name": "Get All Suppliers",
+      "url": "{{baseUrl}}/suppliers",
+      "method": "GET",
+      "sortNum": 100000,
+      "params": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{jwtToken}}"
+        }
+      ]
+    },
+    {
+      "_id": "r_get_supplier_by_id",
+      "colId": "col_stockflow",
+      "containerId": "f_suppliers",
+      "name": "Get Supplier By ID",
+      "url": "{{baseUrl}}/suppliers/60d5ec4b1b8e8b2b9c7b902b",
+      "method": "GET",
+      "sortNum": 110000,
+      "params": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{jwtToken}}"
+        }
+      ]
+    },
+    {
+      "_id": "r_update_supplier",
+      "colId": "col_stockflow",
+      "containerId": "f_suppliers",
+      "name": "Update Supplier",
+      "url": "{{baseUrl}}/suppliers/60d5ec4b1b8e8b2b9c7b902b",
+      "method": "PUT",
+      "sortNum": 120000,
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Global Electronics Corp (Updated)\",\n  \"contactPerson\": \"Robert Vance Jr.\",\n  \"email\": \"contact@globalelectronics.com\",\n  \"phone\": \"+1-555-0200\"\n}",
+        "form": []
+      },
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{jwtToken}}"
+        }
+      ]
+    },
+    {
+      "_id": "r_delete_supplier",
+      "colId": "col_stockflow",
+      "containerId": "f_suppliers",
+      "name": "Delete Supplier",
+      "url": "{{baseUrl}}/suppliers/60d5ec4b1b8e8b2b9c7b902b",
+      "method": "DELETE",
+      "sortNum": 130000,
+      "params": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{jwtToken}}"
+        }
+      ]
+    },
+    {
+      "_id": "r_create_purchase",
+      "colId": "col_stockflow",
+      "containerId": "f_purchases",
+      "name": "Create Purchase (Stock Inflow)",
+      "url": "{{baseUrl}}/purchases",
+      "method": "POST",
+      "sortNum": 140000,
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"product\": \"60d5ec4b1b8e8b2b9c7b903c\",\n  \"supplier\": \"60d5ec4b1b8e8b2b9c7b902b\",\n  \"quantity\": 20,\n  \"price\": 12.00\n}",
+        "form": []
+      },
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{jwtToken}}"
+        }
+      ]
+    },
+    {
+      "_id": "r_get_purchases",
+      "colId": "col_stockflow",
+      "containerId": "f_purchases",
+      "name": "Get All Purchases",
+      "url": "{{baseUrl}}/purchases",
+      "method": "GET",
+      "sortNum": 150000,
+      "params": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{jwtToken}}"
+        }
+      ]
+    },
+    {
+      "_id": "r_get_purchase_by_id",
+      "colId": "col_stockflow",
+      "containerId": "f_purchases",
+      "name": "Get Purchase By ID",
+      "url": "{{baseUrl}}/purchases/60d5ec4b1b8e8b2b9c7b904d",
+      "method": "GET",
+      "sortNum": 160000,
+      "params": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{jwtToken}}"
+        }
+      ]
+    },
+    {
+      "_id": "r_delete_purchase",
+      "colId": "col_stockflow",
+      "containerId": "f_purchases",
+      "name": "Delete/Cancel Purchase (Stock Rollback)",
+      "url": "{{baseUrl}}/purchases/60d5ec4b1b8e8b2b9c7b904d",
+      "method": "DELETE",
+      "sortNum": 170000,
+      "params": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{jwtToken}}"
+        }
+      ]
+    },
+    {
+      "_id": "r_create_sale",
+      "colId": "col_stockflow",
+      "containerId": "f_sales",
+      "name": "Create Sale (Stock Outflow)",
+      "url": "{{baseUrl}}/sales",
+      "method": "POST",
+      "sortNum": 180000,
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"product\": \"60d5ec4b1b8e8b2b9c7b903c\",\n  \"customerName\": \"Dunder Mifflin Paper Co\",\n  \"quantity\": 5,\n  \"price\": 20.00\n}",
+        "form": []
+      },
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{jwtToken}}"
+        }
+      ]
+    },
+    {
+      "_id": "r_get_sales",
+      "colId": "col_stockflow",
+      "containerId": "f_sales",
+      "name": "Get All Sales",
+      "url": "{{baseUrl}}/sales",
+      "method": "GET",
+      "sortNum": 190000,
+      "params": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{jwtToken}}"
+        }
+      ]
+    },
+    {
+      "_id": "r_get_sale_by_id",
+      "colId": "col_stockflow",
+      "containerId": "f_sales",
+      "name": "Get Sale By ID",
+      "url": "{{baseUrl}}/sales/60d5ec4b1b8e8b2b9c7b905e",
+      "method": "GET",
+      "sortNum": 200000,
+      "params": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{jwtToken}}"
+        }
+      ]
+    },
+    {
+      "_id": "r_delete_sale",
+      "colId": "col_stockflow",
+      "containerId": "f_sales",
+      "name": "Delete/Cancel Sale (Stock Rollback)",
+      "url": "{{baseUrl}}/sales/60d5ec4b1b8e8b2b9c7b905e",
+      "method": "DELETE",
+      "sortNum": 210000,
+      "params": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{jwtToken}}"
+        }
+      ]
+    },
+    {
+      "_id": "r_get_dashboard",
+      "colId": "col_stockflow",
+      "containerId": "f_dashboard",
+      "name": "Get Dashboard Stats",
+      "url": "{{baseUrl}}/dashboard/stats",
+      "method": "GET",
+      "sortNum": 220000,
+      "params": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{jwtToken}}"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "options": {
+      "baseUrl": "https://stockflow-d2bb.onrender.com/api"
+    }
+  }
+}

@@ -1,0 +1,311 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "StockFlow API Collection",
+  "dateExported": "2026-05-29T03:30:00.000Z",
+  "version": "1.1",
+  "folders": [
+    {
+      "_id": "f_auth",
+      "name": "Authentication",
+      "containerId": ""
+    },
+    {
+      "_id": "f_dashboard",
+      "name": "Dashboard",
+      "containerId": ""
+    },
+    {
+      "_id": "f_suppliers",
+      "name": "Suppliers",
+      "containerId": ""
+    },
+    {
+      "_id": "f_products",
+      "name": "Products",
+      "containerId": ""
+    },
+    {
+      "_id": "f_purchases",
+      "name": "Purchases",
+      "containerId": ""
+    },
+    {
+      "_id": "f_sales",
+      "name": "Sales",
+      "containerId": ""
+    }
+  ],
+  "requests": [
+    {
+      "_id": "r_register",
+      "colId": "col_stockflow",
+      "containerId": "f_auth",
+      "name": "Register User",
+      "url": "{{base_url}}/auth/register",
+      "method": "POST",
+      "sortNum": 10000,
+      "created": "2026-05-29T03:30:00.000Z",
+      "modified": "2026-05-29T03:30:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Jane Doe\",\n  \"email\": \"jane@example.com\",\n  \"password\": \"securepassword123\",\n  \"role\": \"staff\"\n}",
+        "form": []
+      },
+      "tests": []
+    },
+    {
+      "_id": "r_login",
+      "colId": "col_stockflow",
+      "containerId": "f_auth",
+      "name": "Login User",
+      "url": "{{base_url}}/auth/login",
+      "method": "POST",
+      "sortNum": 20000,
+      "created": "2026-05-29T03:30:00.000Z",
+      "modified": "2026-05-29T03:30:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"jane@example.com\",\n  \"password\": \"securepassword123\"\n}",
+        "form": []
+      },
+      "tests": []
+    },
+    {
+      "_id": "r_profile",
+      "colId": "col_stockflow",
+      "containerId": "f_auth",
+      "name": "Get User Profile",
+      "url": "{{base_url}}/auth/profile",
+      "method": "GET",
+      "sortNum": 30000,
+      "created": "2026-05-29T03:30:00.000Z",
+      "modified": "2026-05-29T03:30:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "r_stats",
+      "colId": "col_stockflow",
+      "containerId": "f_dashboard",
+      "name": "Get Dashboard Stats",
+      "url": "{{base_url}}/dashboard/stats",
+      "method": "GET",
+      "sortNum": 40000,
+      "created": "2026-05-29T03:30:00.000Z",
+      "modified": "2026-05-29T03:30:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "r_create_supplier",
+      "colId": "col_stockflow",
+      "containerId": "f_suppliers",
+      "name": "Create Supplier",
+      "url": "{{base_url}}/suppliers",
+      "method": "POST",
+      "sortNum": 50000,
+      "created": "2026-05-29T03:30:00.000Z",
+      "modified": "2026-05-29T03:30:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Tech Supplies Inc.\",\n  \"contactPerson\": \"Alice Smith\",\n  \"email\": \"alice@techsupplies.com\",\n  \"phone\": \"+1-555-0199\",\n  \"address\": \"123 Silicon Blvd, Tech City\"\n}",
+        "form": []
+      },
+      "tests": []
+    },
+    {
+      "_id": "r_get_suppliers",
+      "colId": "col_stockflow",
+      "containerId": "f_suppliers",
+      "name": "Get All Suppliers",
+      "url": "{{base_url}}/suppliers",
+      "method": "GET",
+      "sortNum": 60000,
+      "created": "2026-05-29T03:30:00.000Z",
+      "modified": "2026-05-29T03:30:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "r_create_product",
+      "colId": "col_stockflow",
+      "containerId": "f_products",
+      "name": "Create Product",
+      "url": "{{base_url}}/products",
+      "method": "POST",
+      "sortNum": 70000,
+      "created": "2026-05-29T03:30:00.000Z",
+      "modified": "2026-05-29T03:30:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Wireless Mouse M10\",\n  \"category\": \"Electronics\",\n  \"price\": 29.99,\n  \"quantity\": 150,\n  \"supplier\": \"{{supplier_id}}\",\n  \"description\": \"Ergonomic wireless mouse with USB receiver\"\n}",
+        "form": []
+      },
+      "tests": []
+    },
+    {
+      "_id": "r_get_products",
+      "colId": "col_stockflow",
+      "containerId": "f_products",
+      "name": "Get All Products",
+      "url": "{{base_url}}/products",
+      "method": "GET",
+      "sortNum": 80000,
+      "created": "2026-05-29T03:30:00.000Z",
+      "modified": "2026-05-29T03:30:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "r_create_purchase",
+      "colId": "col_stockflow",
+      "containerId": "f_purchases",
+      "name": "Create Purchase",
+      "url": "{{base_url}}/purchases",
+      "method": "POST",
+      "sortNum": 90000,
+      "created": "2026-05-29T03:30:00.000Z",
+      "modified": "2026-05-29T03:30:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"product\": \"{{product_id}}\",\n  \"supplier\": \"{{supplier_id}}\",\n  \"quantity\": 50,\n  \"price\": 18.50\n}",
+        "form": []
+      },
+      "tests": []
+    },
+    {
+      "_id": "r_get_purchases",
+      "colId": "col_stockflow",
+      "containerId": "f_purchases",
+      "name": "Get All Purchases",
+      "url": "{{base_url}}/purchases",
+      "method": "GET",
+      "sortNum": 100000,
+      "created": "2026-05-29T03:30:00.000Z",
+      "modified": "2026-05-29T03:30:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "r_create_sale",
+      "colId": "col_stockflow",
+      "containerId": "f_sales",
+      "name": "Create Sale",
+      "url": "{{base_url}}/sales",
+      "method": "POST",
+      "sortNum": 110000,
+      "created": "2026-05-29T03:30:00.000Z",
+      "modified": "2026-05-29T03:30:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"product\": \"{{product_id}}\",\n  \"customerName\": \"John Smith\",\n  \"quantity\": 10,\n  \"price\": 29.99\n}",
+        "form": []
+      },
+      "tests": []
+    },
+    {
+      "_id": "r_get_sales",
+      "colId": "col_stockflow",
+      "containerId": "f_sales",
+      "name": "Get All Sales",
+      "url": "{{base_url}}/sales",
+      "method": "GET",
+      "sortNum": 120000,
+      "created": "2026-05-29T03:30:00.000Z",
+      "modified": "2026-05-29T03:30:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "params": [],
+      "tests": []
+    }
+  ],
+  "settings": {
+    "options": {
+      "baseUrl": "https://stockflow-d2bb.onrender.com/api"
+    },
+    "envVar": [
+      {
+        "name": "base_url",
+        "value": "https://stockflow-d2bb.onrender.com/api"
+      },
+      {
+        "name": "token",
+        "value": "your_token_here"
+      },
+      {
+        "name": "supplier_id",
+        "value": "60d5ec7a1b8e8b2b9c7b9020"
+      },
+      {
+        "name": "product_id",
+        "value": "60d5ec8c1b8e8b2b9c7b902b"
+      }
+    ]
+  }
+}
